@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Track for Module 5 | TACTIC in Lib</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(rgba(0, 0, 0, 0.72), rgba(30, 58, 138, 0.82)), url('https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80');
+        }
+        code { white-space: pre; }
+    </style>
+    <script data-goatcounter="https://tactic-in-lib.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body class="bg-gray-50 font-sans">
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <img src="Purdue_library_logo.png" alt="Purdue Libraries Logo" class="h-14 w-auto object-contain">
+                <div class="hidden sm:block h-8 w-px bg-gray-300"></div>
+                <div class="hidden sm:block text-xl font-bold text-blue-900"><a href="index.html">TACTIC in Lib</a>
+                </div>
+            </div>
+            <ul class="hidden md:flex space-x-8 text-gray-700 font-medium">
+                <li><a href="index.html#home" class="hover:text-blue-600">Home</a></li>
+                <li><a href="index.html#about" class="hover:text-blue-600">About</a></li>
+                <li><a href="index.html#modules" class="hover:text-blue-600">Modules</a></li>
+                <li><a href="team.html" class="hover:text-blue-600">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero-gradient bg-cover bg-center h-[400px] flex items-center justify-center text-center text-white">
+        <div class="px-4">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 uppercase tracking-tight">Coding Track for Module 5 -
+                PyTorch &amp; TensorFlow Pathway
+            </h1>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto mb-8 text-blue-100">
+                Training custom models from scratch with PyTorch and TensorFlow: building, evaluating, and comparing a
+                library support ticket classifier in code.
+            </p>
+        </div>
+    </header>
+
+    <section class="max-w-4xl mx-auto py-16 px-4">
+        <div class="bg-white rounded-2xl shadow-xl p-8 -mt-24 relative z-10 border-t-4 border-blue-500">
+            <h2 class="text-3xl font-bold text-blue-900 mb-6">Training Custom Models with PyTorch and TensorFlow</h2>
+            <p class="text-gray-700 text-lg leading-relaxed mb-6">
+                In the Coding track for Module 5, you move under the hood of machine learning to build and train a
+                <strong>custom neural network classifier</strong> using the two most widely used deep learning
+                frameworks: <strong>PyTorch</strong> and <strong>TensorFlow (Keras)</strong>. Rather than memorizing
+                abstract math, we walk through one simple, practical library example side by side.
+            </p>
+
+            <!-- Example Scenario Box -->
+            <div class="mt-6 bg-gray-50 rounded-xl p-6 border-l-4 border-yellow-500 shadow-sm flex items-start gap-4">
+                <div class="text-3xl mt-1">🎫</div>
+                <div>
+                    <h4 class="text-lg font-bold text-gray-900 mb-2">Running Example: Library Support Ticket Classifier</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-2">
+                        Every day, academic libraries receive patron questions via chat, email, and help desks. Here we
+                        train a lightweight custom model to route each ticket into one of three categories (matching the
+                        same problem explored in <a href="nocode_module5.html"
+                            class="text-blue-600 underline hover:text-blue-800 font-medium">Module 5 No-Code</a>):
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                        <span class="bg-red-100 text-red-800 px-2.5 py-1 rounded">0 · Technical Issue</span>
+                        <span class="bg-yellow-100 text-yellow-800 px-2.5 py-1 rounded">1 · Account Inquiry</span>
+                        <span class="bg-blue-100 text-blue-800 px-2.5 py-1 rounded">2 · Reference Question</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module Snapshot -->
+            <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-4 mt-8 text-sm">
+                <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                    <p class="text-xs text-blue-600 font-bold uppercase tracking-wide">Level</p>
+                    <p class="font-semibold text-blue-900 mt-1">Beginner–Intermediate</p>
+                </div>
+                <div class="bg-green-50 p-4 rounded-lg border border-green-100">
+                    <p class="text-xs text-green-600 font-bold uppercase tracking-wide">Frameworks</p>
+                    <p class="font-semibold text-green-900 mt-1">PyTorch &amp; TensorFlow</p>
+                </div>
+                <div class="bg-purple-50 p-4 rounded-lg border border-purple-100">
+                    <p class="text-xs text-purple-600 font-bold uppercase tracking-wide">Environment</p>
+                    <p class="font-semibold text-purple-900 mt-1">Google Colab (CPU ok)</p>
+                </div>
+                <div class="bg-amber-50 p-4 rounded-lg border border-amber-100">
+                    <p class="text-xs text-amber-600 font-bold uppercase tracking-wide">Est. Time</p>
+                    <p class="font-semibold text-amber-900 mt-1">~30–45 minutes</p>
+                </div>
+            </div>
+
+            <!-- Key Concepts -->
+            <h3 class="text-2xl font-bold text-gray-800 mt-10 mb-6 border-b pb-2">Key Concepts: The 5-Step Training Loop</h3>
+            <p class="text-gray-600 text-sm mb-6">
+                Whether you use PyTorch or TensorFlow, training a custom neural network always follows the same core
+                cycle:
+            </p>
+            <div class="space-y-5">
+                <div class="flex gap-4">
+                    <div
+                        class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0 font-bold">
+                        1</div>
+                    <div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-1">Turn Text into Numbers (Features)</h4>
+                        <p class="text-gray-600 text-sm">Models cannot read raw words directly. We use
+                            <strong>TF-IDF</strong> (Term Frequency–Inverse Document Frequency) to convert each ticket
+                            into a numeric vector before feeding it into the neural network.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <div
+                        class="w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center flex-shrink-0 font-bold">
+                        2</div>
+                    <div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-1">Define the Model Architecture</h4>
+                        <p class="text-gray-600 text-sm">We build a compact 2-layer neural network (an MLP):
+                            <code>Input &rarr; Linear/Dense(16) + ReLU &rarr; Linear/Dense(3)</code>. It outputs three
+                            scores (<em>logits</em>), one for each ticket category.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <div
+                        class="w-10 h-10 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center flex-shrink-0 font-bold">
+                        3</div>
+                    <div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-1">Measure Error with a Loss Function</h4>
+                        <p class="text-gray-600 text-sm"><strong>Cross-Entropy Loss</strong> compares the model's
+                            predicted scores against the true label. Lower loss means better predictions.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <div
+                        class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center flex-shrink-0 font-bold">
+                        4</div>
+                    <div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-1">Update Weights with an Optimizer</h4>
+                        <p class="text-gray-600 text-sm">Using <strong>backpropagation</strong> and the
+                            <strong>Adam</strong> optimizer, the model slightly adjusts its weights each epoch to reduce
+                            the loss.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <div
+                        class="w-10 h-10 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center flex-shrink-0 font-bold">
+                        5</div>
+                    <div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-1">Evaluate on Unseen Test Data</h4>
+                        <p class="text-gray-600 text-sm">We hold out a test set during training, then measure accuracy,
+                            precision, recall, F1-score, and inspect the confusion matrix on tickets the model has never
+                            seen.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 0: Shared Dataset -->
+            <div class="mt-10 bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+                <div class="bg-gray-800 px-6 py-4 text-white flex items-center justify-between">
+                    <h4 class="font-bold text-lg">📦 Shared Setup: Dataset &amp; Train/Test Split</h4>
+                    <span
+                        class="bg-gray-600 text-xs px-2 py-1 rounded font-bold uppercase tracking-wider text-white">Python
+                        + scikit-learn</span>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-700 mb-4 text-sm">
+                        First, create the same small, labeled ticket dataset and split it into training (12 tickets) and
+                        testing (6 tickets) sets. Both the PyTorch and TensorFlow examples below reuse these exact
+                        variables—so you can run them in order in a single Google Colab notebook.
+                    </p>
+                    <p class="text-xs text-gray-500 mb-3">
+                        <strong>Quick install (if running locally):</strong>
+                        <code class="bg-gray-100 text-gray-800 px-2 py-0.5 rounded font-mono">pip install scikit-learn numpy torch tensorflow</code>
+                        <span class="ml-1">(Google Colab already has all four pre-installed!)</span>
+                    </p>
+
+                    <div class="bg-gray-900 rounded-lg p-5 overflow-x-auto shadow-inner">
+                        <pre class="font-mono text-sm leading-relaxed text-gray-300"><code><span class="text-purple-400">import</span> numpy <span class="text-purple-400">as</span> np
+<span class="text-purple-400">from</span> sklearn.model_selection <span class="text-purple-400">import</span> train_test_split
+<span class="text-purple-400">from</span> sklearn.feature_extraction.text <span class="text-purple-400">import</span> TfidfVectorizer
+
+class_names = [<span class="text-yellow-200">"Technical Issue"</span>, <span class="text-yellow-200">"Account Inquiry"</span>, <span class="text-yellow-200">"Reference Question"</span>]
+
+tickets = [
+    <span class="text-gray-500"># 0: Technical Issue</span>
+    <span class="text-yellow-200">"cannot access IEEE Xplore using EZproxy"</span>,
+    <span class="text-yellow-200">"proxy error invalid password on JSTOR"</span>,
+    <span class="text-yellow-200">"library wifi keeps disconnecting on second floor"</span>,
+    <span class="text-yellow-200">"EZproxy login failed for database access"</span>,
+    <span class="text-yellow-200">"broken PDF download link in library catalog"</span>,
+    <span class="text-yellow-200">"cannot connect to campus wifi for ebooks"</span>,
+    <span class="text-gray-500"># 1: Account Inquiry</span>
+    <span class="text-yellow-200">"how do I renew my overdue library books"</span>,
+    <span class="text-yellow-200">"check my borrowing limit and due dates"</span>,
+    <span class="text-yellow-200">"pay my library overdue fine online"</span>,
+    <span class="text-yellow-200">"reset password for my patron account"</span>,
+    <span class="text-yellow-200">"renew interlibrary loan book online"</span>,
+    <span class="text-yellow-200">"update email address on library account"</span>,
+    <span class="text-gray-500"># 2: Reference Question</span>
+    <span class="text-yellow-200">"need peer reviewed articles on microplastics"</span>,
+    <span class="text-yellow-200">"find primary sources for modern history essay"</span>,
+    <span class="text-yellow-200">"how to cite dataset in APA edition"</span>,
+    <span class="text-yellow-200">"recommend databases for biomedical articles"</span>,
+    <span class="text-yellow-200">"help finding peer reviewed climate sources"</span>,
+    <span class="text-yellow-200">"citation style guide for research paper"</span>,
+]
+labels = np.array([<span class="text-blue-300">0</span>]*<span class="text-blue-300">6</span> + [<span class="text-blue-300">1</span>]*<span class="text-blue-300">6</span> + [<span class="text-blue-300">2</span>]*<span class="text-blue-300">6</span>)
+
+<span class="text-gray-500"># Stratified split: 12 train (4/class), 6 test (2/class)</span>
+X_train_txt, X_test_txt, y_train, y_test = train_test_split(
+    tickets, labels, test_size=<span class="text-blue-300">6</span>, stratify=labels, random_state=<span class="text-blue-300">42</span>
+)
+
+<span class="text-gray-500"># Fit TF-IDF on training text only (prevents data leakage!)</span>
+vectorizer = TfidfVectorizer()
+X_train = vectorizer.fit_transform(X_train_txt).toarray().astype(np.float32)
+X_test = vectorizer.transform(X_test_txt).toarray().astype(np.float32)
+
+print(<span class="text-yellow-200">f"X_train: {X_train.shape}, X_test: {X_test.shape}"</span>)</code></pre>
+                    </div>
+
+                    <div class="mt-4 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500 text-xs text-blue-900">
+                        <strong>Teaching Note:</strong> Notice we call <code>fit_transform()</code> only on
+                        <code>X_train_txt</code> and <code>transform()</code> on <code>X_test_txt</code> so the model
+                        never "peeks" at test words. Real library projects use hundreds or thousands of labeled tickets
+                        (for instance, exported from Module 4's Label Studio) instead of 18 toy examples.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task A: PyTorch -->
+            <div class="mt-10 bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+                <div class="bg-gray-800 px-6 py-4 text-white flex items-center justify-between">
+                    <h4 class="font-bold text-lg">🔥 Task A: Custom Classifier in PyTorch</h4>
+                    <span
+                        class="bg-orange-500 text-xs px-2 py-1 rounded font-bold uppercase tracking-wider text-white">PyTorch</span>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-700 mb-4 text-sm">
+                        <strong>PyTorch</strong> is known for its transparent, Pythonic style. You explicitly write the
+                        training loop—clearing old gradients, running a forward pass, computing loss, backpropagating,
+                        and stepping the optimizer—which makes it easy to inspect and customize every step.
+                    </p>
+
+                    <div class="bg-gray-900 rounded-lg p-5 overflow-x-auto shadow-inner">
+                        <pre class="font-mono text-sm leading-relaxed text-gray-300"><code><span class="text-purple-400">import</span> torch
+<span class="text-purple-400">import</span> torch.nn <span class="text-purple-400">as</span> nn
+
+torch.manual_seed(<span class="text-blue-300">42</span>)
+
+<span class="text-gray-500"># 1. Convert NumPy arrays to PyTorch tensors</span>
+X_train_t = torch.tensor(X_train, dtype=torch.float32)
+y_train_t = torch.tensor(y_train, dtype=torch.long)
+X_test_t  = torch.tensor(X_test, dtype=torch.float32)
+y_test_t  = torch.tensor(y_test, dtype=torch.long)
+
+<span class="text-gray-500"># 2. Define a simple 2-layer neural network</span>
+pt_model = nn.Sequential(
+    nn.Linear(X_train.shape[<span class="text-blue-300">1</span>], <span class="text-blue-300">16</span>),
+    nn.ReLU(),
+    nn.Linear(<span class="text-blue-300">16</span>, <span class="text-blue-300">3</span>)  <span class="text-gray-500"># 3 output classes (raw logits)</span>
+)
+
+<span class="text-gray-500"># 3. Loss function and optimizer</span>
+criterion = nn.CrossEntropyLoss()
+optimizer = torch.optim.Adam(pt_model.parameters(), lr=<span class="text-blue-300">0.05</span>)
+
+<span class="text-gray-500"># 4. Explicit training loop</span>
+<span class="text-purple-400">for</span> epoch <span class="text-purple-400">in</span> range(<span class="text-blue-300">1</span>, <span class="text-blue-300">51</span>):
+    pt_model.train()
+    optimizer.zero_grad()                 <span class="text-gray-500"># clear previous gradients</span>
+    logits = pt_model(X_train_t)          <span class="text-gray-500"># forward pass</span>
+    loss = criterion(logits, y_train_t)   <span class="text-gray-500"># compute error</span>
+    loss.backward()                       <span class="text-gray-500"># backpropagation</span>
+    optimizer.step()                      <span class="text-gray-500"># update weights</span>
+
+    <span class="text-purple-400">if</span> epoch % <span class="text-blue-300">10</span> == <span class="text-blue-300">0</span>:
+        print(<span class="text-yellow-200">f"Epoch {epoch:2d} | Loss: {loss.item():.4f}"</span>)
+
+<span class="text-gray-500"># 5. Evaluate on the unseen test set</span>
+pt_model.eval()
+<span class="text-purple-400">with</span> torch.no_grad():
+    pt_preds = pt_model(X_test_t).argmax(dim=<span class="text-blue-300">1</span>).numpy()
+    pt_acc = (pt_preds == y_test).mean()
+print(<span class="text-yellow-200">f"PyTorch Test Accuracy: {pt_acc:.2%}"</span>)
+
+<span class="text-gray-500"># 6. Predict a brand-new ticket</span>
+new_ticket = [<span class="text-yellow-200">"My EZproxy login fails when I open JSTOR articles from home."</span>]
+new_vec = torch.tensor(vectorizer.transform(new_ticket).toarray(), dtype=torch.float32)
+<span class="text-purple-400">with</span> torch.no_grad():
+    probs = torch.softmax(pt_model(new_vec), dim=<span class="text-blue-300">1</span>)[<span class="text-blue-300">0</span>]
+<span class="text-purple-400">for</span> name, p <span class="text-purple-400">in</span> zip(class_names, probs):
+    print(<span class="text-yellow-200">f"  {name}: {p.item():.1%}"</span>)</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transition Banner -->
+            <div class="mt-10 mb-6 text-center">
+                <p
+                    class="text-lg md:text-xl font-black text-blue-950 px-6 py-4 rounded-xl inline-block border-2 border-yellow-200 shadow-md tracking-tight">
+                    🔁 Now build the exact same classifier in TensorFlow / Keras and compare!
+                </p>
+            </div>
+
+            <!-- Task B: TensorFlow / Keras -->
+            <div class="mt-6 bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+                <div class="bg-gray-800 px-6 py-4 text-white flex items-center justify-between">
+                    <h4 class="font-bold text-lg">🧠 Task B: Same Classifier in TensorFlow / Keras</h4>
+                    <span
+                        class="bg-blue-500 text-xs px-2 py-1 rounded font-bold uppercase tracking-wider text-white">TensorFlow
+                        / Keras</span>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-700 mb-4 text-sm">
+                        <strong>TensorFlow with Keras</strong> wraps the training loop inside two concise calls:
+                        <code>model.compile()</code> and <code>model.fit()</code>. Notice how little boilerplate you
+                        need to train the exact same architecture on the exact same data.
+                    </p>
+
+                    <div class="bg-gray-900 rounded-lg p-5 overflow-x-auto shadow-inner">
+                        <pre class="font-mono text-sm leading-relaxed text-gray-300"><code><span class="text-purple-400">import</span> tensorflow <span class="text-purple-400">as</span> tf
+
+tf.keras.utils.set_random_seed(<span class="text-blue-300">42</span>)
+
+<span class="text-gray-500"># 1. Define the same 2-layer neural network</span>
+tf_model = tf.keras.Sequential([
+    tf.keras.Input(shape=(X_train.shape[<span class="text-blue-300">1</span>],)),
+    tf.keras.layers.Dense(<span class="text-blue-300">16</span>, activation=<span class="text-yellow-200">"relu"</span>),
+    tf.keras.layers.Dense(<span class="text-blue-300">3</span>)  <span class="text-gray-500"># 3 output classes (raw logits)</span>
+])
+
+<span class="text-gray-500"># 2. Configure optimizer, loss, and metric</span>
+tf_model.compile(
+    optimizer=tf.keras.optimizers.Adam(learning_rate=<span class="text-blue-300">0.05</span>),
+    loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=<span class="text-blue-300">True</span>),
+    metrics=[<span class="text-yellow-200">"accuracy"</span>]
+)
+
+<span class="text-gray-500"># 3. Train with one high-level call</span>
+history = tf_model.fit(X_train, y_train, epochs=<span class="text-blue-300">50</span>, verbose=<span class="text-blue-300">0</span>)
+print(<span class="text-yellow-200">f"Final Train Loss: {history.history['loss'][-1]:.4f}"</span>)
+
+<span class="text-gray-500"># 4. Evaluate on the unseen test set</span>
+test_loss, test_acc = tf_model.evaluate(X_test, y_test, verbose=<span class="text-blue-300">0</span>)
+tf_preds = tf_model.predict(X_test, verbose=<span class="text-blue-300">0</span>).argmax(axis=<span class="text-blue-300">1</span>)
+print(<span class="text-yellow-200">f"TensorFlow Test Accuracy: {test_acc:.2%}"</span>)
+
+<span class="text-gray-500"># 5. Predict the same brand-new ticket</span>
+new_ticket = [<span class="text-yellow-200">"My EZproxy login fails when I open JSTOR articles from home."</span>]
+new_vec = vectorizer.transform(new_ticket).toarray().astype(np.float32)
+probs = tf.nn.softmax(tf_model.predict(new_vec, verbose=<span class="text-blue-300">0</span>), axis=<span class="text-blue-300">1</span>)[<span class="text-blue-300">0</span>]
+<span class="text-purple-400">for</span> name, p <span class="text-purple-400">in</span> zip(class_names, probs.numpy()):
+    print(<span class="text-yellow-200">f"  {name}: {p:.1%}"</span>)</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side-by-Side Comparison -->
+            <div class="mt-10 bg-gray-50 rounded-2xl p-6 border border-gray-200">
+                <h3 class="text-xl font-bold text-blue-900 mb-4">PyTorch vs. TensorFlow (Keras) at a Glance</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left text-gray-700 border border-gray-200 bg-white">
+                        <thead class="bg-blue-900 text-white text-xs uppercase">
+                            <tr>
+                                <th class="px-4 py-3 border-b">Step</th>
+                                <th class="px-4 py-3 border-b">PyTorch</th>
+                                <th class="px-4 py-3 border-b">TensorFlow / Keras</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="px-4 py-3 font-semibold">Build Layers</td>
+                                <td class="px-4 py-3 font-mono text-xs">nn.Sequential(nn.Linear(...), nn.ReLU())</td>
+                                <td class="px-4 py-3 font-mono text-xs">tf.keras.Sequential([Input(...), Dense(...)])</td>
+                            </tr>
+                            <tr class="border-b bg-gray-50">
+                                <td class="px-4 py-3 font-semibold">Input Data</td>
+                                <td class="px-4 py-3 font-mono text-xs">torch.tensor(X, dtype=torch.float32)</td>
+                                <td class="px-4 py-3 font-mono text-xs">NumPy arrays or tf.Tensor directly</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="px-4 py-3 font-semibold">Loss Function</td>
+                                <td class="px-4 py-3 font-mono text-xs">nn.CrossEntropyLoss()</td>
+                                <td class="px-4 py-3 font-mono text-xs">SparseCategoricalCrossentropy(from_logits=True)</td>
+                            </tr>
+                            <tr class="border-b bg-gray-50">
+                                <td class="px-4 py-3 font-semibold">Training Step</td>
+                                <td class="px-4 py-3 text-xs">Explicit loop (<code>zero_grad &rarr; backward &rarr; step</code>)</td>
+                                <td class="px-4 py-3 font-mono text-xs">model.compile() + model.fit()</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="px-4 py-3 font-semibold">Evaluation</td>
+                                <td class="px-4 py-3 font-mono text-xs">model.eval() + with torch.no_grad():</td>
+                                <td class="px-4 py-3 font-mono text-xs">model.evaluate(X_test, y_test)</td>
+                            </tr>
+                            <tr class="border-b bg-gray-50">
+                                <td class="px-4 py-3 font-semibold">Probabilities</td>
+                                <td class="px-4 py-3 font-mono text-xs">torch.softmax(logits, dim=1)</td>
+                                <td class="px-4 py-3 font-mono text-xs">tf.nn.softmax(logits, axis=1)</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-semibold">Strengths</td>
+                                <td class="px-4 py-3 text-xs">Full step-by-step control; widely used in AI research &amp; Hugging Face</td>
+                                <td class="px-4 py-3 text-xs">Minimal boilerplate; streamlined deployment (TF Serving, TFLite)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Task C: Evaluation & Mini Exercise -->
+            <div class="mt-10 bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+                <div class="bg-gray-800 px-6 py-4 text-white flex items-center justify-between">
+                    <h4 class="font-bold text-lg">💡 Task C: Evaluate Metrics &amp; Try It Yourself</h4>
+                    <span
+                        class="bg-green-500 text-xs px-2 py-1 rounded font-bold uppercase tracking-wider text-white">Evaluation
+                        &amp; Exercise</span>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-700 mb-4 text-sm">
+                        Just like in the No-Code pathway, accuracy alone does not tell the full story. Use
+                        <code>classification_report</code> and <code>confusion_matrix</code> to inspect which ticket
+                        categories your PyTorch or TensorFlow model predicts well—and where errors happen.
+                    </p>
+                    <div class="bg-gray-900 rounded-lg p-5 overflow-x-auto shadow-inner">
+                        <pre class="font-mono text-sm leading-relaxed text-gray-300"><code><span class="text-purple-400">from</span> sklearn.metrics <span class="text-purple-400">import</span> classification_report, confusion_matrix
+
+<span class="text-gray-500"># Inspect either pt_preds (PyTorch) or tf_preds (TensorFlow)</span>
+print(<span class="text-yellow-200">"=== Classification Report (PyTorch) ==="</span>)
+print(classification_report(y_test, pt_preds, target_names=class_names))
+
+print(<span class="text-yellow-200">"=== Confusion Matrix (PyTorch) ==="</span>)
+print(confusion_matrix(y_test, pt_preds))</code></pre>
+                    </div>
+
+                    <div class="mt-4 bg-gray-50 rounded-lg p-4 border border-gray-200 text-xs">
+                        <p class="font-bold text-gray-800 mb-2">Sample Output (PyTorch, <code>torch 2.1.2</code>, <code>random_state=42</code>)</p>
+                        <pre class="font-mono text-gray-700 overflow-x-auto leading-relaxed">PyTorch Test Accuracy: 66.67%
+  Technical Issue: 97.2%   (for: "My EZproxy login fails when I open JSTOR articles from home.")
+  Account Inquiry: 0.9%
+  Reference Question: 1.9%
+
+Confusion Matrix (rows = actual, cols = predicted):
+[[1 1 0]   # Technical Issue   (1 misclassified as Account Inquiry)
+ [0 2 0]   # Account Inquiry   (2/2 correct)
+ [0 1 1]]  # Reference Question (1 misclassified as Account Inquiry)</pre>
+                        <p class="text-gray-600 mt-2">
+                            <strong>Why only 66.7%?</strong> With just 12 training tickets, unseen words like
+                            <em>"broken"</em>, <em>"PDF"</em>, or <em>"APA"</em> are missing from the TF-IDF vocabulary,
+                            and training loss quickly drops to <code>0.0000</code> (overfitting). Expanding the dataset
+                            is the most effective fix—a key takeaway for real library AI projects!
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mt-6">
+                        <div class="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+                            <h6 class="font-bold text-green-900 mb-2">Mini Exercises</h6>
+                            <ol class="list-decimal pl-5 text-sm space-y-1.5 text-green-900">
+                                <li>Test an ambiguous ticket like <em>"I cannot renew my book because the login page
+                                        keeps crashing"</em>. Look at the class probabilities—would a 75% confidence
+                                    threshold route it to a human librarian?</li>
+                                <li>Change the hidden layer size from <code>16</code> to <code>32</code>, or adjust
+                                    <code>epochs</code> from <code>50</code> to <code>10</code>, and compare test
+                                    accuracy.</li>
+                                <li>Swap the hard-coded list for a real CSV file using <code>pandas.read_csv()</code>
+                                    (e.g., labeled tickets exported from Module 4).</li>
+                            </ol>
+                        </div>
+                        <div class="bg-indigo-50 p-4 rounded-lg border-l-4 border-indigo-500">
+                            <h6 class="font-bold text-indigo-900 mb-2">Custom Model vs. Fine-Tuned LLM</h6>
+                            <ul class="list-disc pl-5 text-sm space-y-1.5 text-indigo-900">
+                                <li><strong>Custom PyTorch / TF model (this page):</strong> Trains in seconds on CPU,
+                                    tiny footprint, zero API cost, full data privacy—great for focused classification.</li>
+                                <li><strong>Fine-tuned LLM (<a href="nocode_module5.html"
+                                            class="underline font-medium">No-Code track</a>):</strong> Better for
+                                    nuanced phrasing, multi-task instructions, or open-ended replies, but needs GPU
+                                    compute.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Outcomes -->
+            <div class="mt-10 bg-blue-50 rounded-2xl p-6 border border-blue-100">
+                <h3 class="text-xl font-bold text-blue-900 mb-3">Learning Outcomes</h3>
+                <ul class="list-disc pl-6 space-y-1.5 text-sm text-gray-700">
+                    <li>Explain the 5-step training loop: features, forward pass, loss, backpropagation, and evaluation.</li>
+                    <li>Prevent data leakage by fitting text vectorizers only on the training split.</li>
+                    <li>Build, train, and run inference with a custom neural network in <strong>PyTorch</strong>.</li>
+                    <li>Reproduce the same model using <strong>TensorFlow / Keras</strong>'s <code>compile()</code> and
+                        <code>fit()</code> workflow.</li>
+                    <li>Compare precision, recall, F1-score, and confusion matrices to decide when to escalate uncertain
+                        predictions to library staff.</li>
+                </ul>
+            </div>
+
+            <div class="mt-12 text-center flex flex-wrap justify-center gap-4">
+                <a href="nocode_module5.html"
+                    class="inline-block bg-white text-blue-600 border-2 border-blue-600 font-bold px-8 py-3 rounded-full hover:bg-blue-50 transition shadow-sm">View
+                    No-Code Module 5</a>
+                <a href="index.html#modules"
+                    class="inline-block bg-blue-600 text-white font-bold px-8 py-3 rounded-full hover:bg-blue-700 transition shadow-lg">Back
+                    to All Modules</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="mb-4 font-bold text-xl uppercase tracking-widest">TACTIC in Lib Institute</p>
+            <p class="mb-4 flex flex-wrap justify-center gap-6">
+                <a class="underline" href="news.html">Project News</a>
+                <a class="underline" href="accomplishments.html">Accomplishments</a>
+            </p>
+            <p class="text-blue-300 text-sm">Supported by IMLS LB21 Program: <a
+                    href="https://www.imls.gov/grants/awarded/re-258994-ols-25-1">RE-258994-OLS-25</a>. Focused on GLAM
+                institution expansion.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
